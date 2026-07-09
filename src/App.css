@@ -97,10 +97,10 @@ body {
   animation: scrollx 26s linear infinite;
 }
 
-.blade {
+/* .blade {
   transform-box: fill-box;
   transform-origin: center;
-}
+} */
 
 .clip-btn {
   clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
