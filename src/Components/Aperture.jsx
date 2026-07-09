@@ -13,7 +13,7 @@ function Aperture({ size = 28, spin = false, blades = 8, className = "" }) {
         cy="150"
         r="146"
         fill="none"
-        stroke="rgba(255,255,255,0.15)"
+        stroke="rgba(34,211,238,0.18)"
         strokeWidth="1.5"
       />
       {arr.map((_, i) => (
@@ -22,14 +22,26 @@ function Aperture({ size = 28, spin = false, blades = 8, className = "" }) {
           className="blade"
           d="M150,150 L150,14 L246,58 Z"
           fill="url(#apGrad)"
-          opacity="0.92"
+          opacity={0.78 + 0.2 * ((i % 3) / 2)}
           transform={`rotate(${(360 / blades) * i} 150 150)`}
         />
       ))}
       <defs>
-        <linearGradient id="apGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#22D3EE" />
-          <stop offset="55%" stopColor="#3B5BFF" />
+        {/* fixed in canvas space (not per-blade) so each rotated blade
+            catches a different slice of the gradient, like coated glass
+            under a single light source rather than one repeated triangle */}
+        <linearGradient
+          id="apGrad"
+          gradientUnits="userSpaceOnUse"
+          x1="20"
+          y1="20"
+          x2="280"
+          y2="280"
+        >
+          <stop offset="0%" stopColor="#8B5CF6" />
+          <stop offset="30%" stopColor="#3B5BFF" />
+          <stop offset="55%" stopColor="#22D3EE" />
+          <stop offset="78%" stopColor="#FFB86B" />
           <stop offset="100%" stopColor="#8B5CF6" />
         </linearGradient>
       </defs>
