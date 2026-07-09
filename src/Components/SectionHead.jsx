@@ -2,8 +2,16 @@ import { useEffect, useRef } from "react";
 import Aperture from "./Aperture";
 import gsap from "gsap";
 
-function SectionHead({ eyebrow, title, sub }) {
+const accentMap = {
+  cyan: { text: "text-cyanv", bar: "from-cyanv to-bluev" },
+  violet: { text: "text-violetv", bar: "from-violetv to-bluev" },
+  amber: { text: "text-amberv", bar: "from-amberv to-violetv" },
+};
+
+function SectionHead({ eyebrow, title, sub, accent = "cyan" }) {
   const ref = useRef(null);
+  const tone = accentMap[accent] ?? accentMap.cyan;
+
   useEffect(() => {
     gsap.fromTo(
       ref.current.children,
@@ -18,11 +26,15 @@ function SectionHead({ eyebrow, title, sub }) {
       },
     );
   }, []);
+
   return (
     <div ref={ref} className="max-w-2xl mb-14">
-      <div className="flex items-center gap-2.5 mb-4">
+      <div className="flex items-center gap-3 mb-4">
+        <span className={`h-px w-6 bg-linear-to-r ${tone.bar}`} />
         <Aperture size={16} />
-        <span className="font-mono text-xs tracking-[0.3em] text-cyanv uppercase">
+        <span
+          className={`font-mono text-xs tracking-[0.3em] uppercase ${tone.text}`}
+        >
           {eyebrow}
         </span>
       </div>

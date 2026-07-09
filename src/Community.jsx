@@ -1,6 +1,14 @@
 import gsap from "gsap";
 import { useEffect, useRef } from "react";
 import SectionHead from "./Components/SectionHead";
+
+// one shared gradient definition — every avatar/card samples the same
+// spectrum at a different angle, the way the aperture blades sample one
+// gradient at different rotations, instead of each picking its own hues
+const SPECTRUM = "#22D3EE 0%, #3B5BFF 35%, #8B5CF6 70%, #FFB86B 100%";
+const spectrumAt = (i, total) =>
+  `linear-gradient(${Math.round((360 / total) * i)}deg, ${SPECTRUM})`;
+
 function TiltCard({ children, className = "" }) {
   const ref = useRef(null);
   const onMove = (e) => {
@@ -40,65 +48,36 @@ function Community() {
       name: "@rhea.frames",
       quote: "Shot the entire monsoon series on X200 low-light mode.",
       followers: "212K",
-      grad: "from-bluev to-violetv",
     },
     {
       name: "@karan.clicks",
       quote: "ZEISS bokeh at f/1.8 changed how I shoot portraits.",
       followers: "184K",
-      grad: "from-cyanv to-bluev",
     },
     {
       name: "@studio.noor",
       quote: "Street photography feels cinematic straight out of camera.",
       followers: "96K",
-      grad: "from-violetv to-amberv",
     },
     {
       name: "@theframegrid",
       quote: "Night mode handles neon signs better than my mirrorless.",
       followers: "301K",
-      grad: "from-amberv to-bluev",
     },
     {
       name: "@mira.exposures",
       quote: "8K video stabilization made handheld reels effortless.",
       followers: "150K",
-      grad: "from-bluev to-cyanv",
     },
   ];
 
   const communityShots = [
-    {
-      user: "@ananya.k",
-      grad: "from-bluev/40 to-violetv/30",
-      likes: "3.2K",
-    },
-    {
-      user: "@devsphoto",
-      grad: "from-cyanv/40 to-bluev/30",
-      likes: "1.8K",
-    },
-    {
-      user: "@light.trails",
-      grad: "from-violetv/40 to-amberv/30",
-      likes: "4.6K",
-    },
-    {
-      user: "@urbn.frame",
-      grad: "from-amberv/40 to-cyanv/30",
-      likes: "2.1K",
-    },
-    {
-      user: "@noor.shoots",
-      grad: "from-bluev/40 to-cyanv/30",
-      likes: "5.4K",
-    },
-    {
-      user: "@rk.visuals",
-      grad: "from-violetv/40 to-bluev/30",
-      likes: "980",
-    },
+    { user: "@ananya.k", likes: "3.2K" },
+    { user: "@devsphoto", likes: "1.8K" },
+    { user: "@light.trails", likes: "4.6K" },
+    { user: "@urbn.frame", likes: "2.1K" },
+    { user: "@noor.shoots", likes: "5.4K" },
+    { user: "@rk.visuals", likes: "980" },
   ];
 
   const gridRef = useRef(null);
@@ -130,6 +109,7 @@ function Community() {
     <section id="community" className="relative py-28 md:py-36 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-10">
         <SectionHead
+          accent="cyan"
           eyebrow="Community"
           title="Social & influencer corner"
           sub="The creators shooting daily on Vivo devices, and the community feed they inspire."
@@ -144,7 +124,8 @@ function Community() {
               className="w-80 shrink-0 mx-3 bg-bgcard border border-white/5 rounded-2xl p-6"
             >
               <div
-                className={`w-11 h-11 rounded-full bg-gradient-to-br ${p.grad} mb-4`}
+                className="w-11 h-11 rounded-full mb-4 ring-1 ring-white/10"
+                style={{ backgroundImage: spectrumAt(i, influencers.length) }}
               ></div>
               <p className="text-sm text-ink/90 leading-relaxed mb-4">
                 "{p.quote}"
@@ -166,12 +147,21 @@ function Community() {
           {communityShots.map((s, i) => (
             <TiltCard key={i} className="shot-card">
               <div
-                className={`relative aspect-[4/5] rounded-2xl bg-gradient-to-br ${s.grad} border border-white/10 overflow-hidden flex flex-col justify-end p-4`}
+                className="relative aspect-[4/5] rounded-2xl border border-white/10 overflow-hidden flex flex-col justify-end p-4"
+                style={{
+                  backgroundImage: spectrumAt(i, communityShots.length),
+                }}
               >
+                {/* glass highlight, unchanged */}
                 <div className="absolute inset-0 [background:radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.12),transparent_60%)]"></div>
+                {/* scrim so the username/likes stay legible against every
+                    point on the spectrum, not just the darker ones */}
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="relative flex items-center justify-between">
-                  <span className="text-xs font-mono">{s.user}</span>
-                  <span className="flex items-center gap-1 text-xs font-mono">
+                  <span className="text-xs font-mono text-white drop-shadow">
+                    {s.user}
+                  </span>
+                  <span className="flex items-center gap-1 text-xs font-mono text-white drop-shadow">
                     <svg
                       width="12"
                       height="12"
