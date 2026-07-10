@@ -121,7 +121,7 @@ function Hero() {
                   "linear-gradient(100deg, #22D3EE 0%, #3B5BFF 42%, #8B5CF6 78%, #D8B4FE 100%)",
               }}
             >
-              Vivo ABD.
+              Vivo.
             </span>
             <br /> Seen by everyone.
           </h1>
