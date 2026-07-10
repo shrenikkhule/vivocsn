@@ -65,7 +65,7 @@ function EventCalendar() {
     {
       day: "02",
       mon: "AUG",
-      title: "Campus Tour: Vivo x Student Days",
+      title: "Campus Tour: Vivo ABD x Student Days",
       type: "Pop-up",
       place: "Pune · FC Road kiosks",
       time: "10:00 AM",
@@ -126,7 +126,7 @@ function EventCalendar() {
         <SectionHead
           accent="violet"
           eyebrow="On the Calendar"
-          title="Where to find Vivo next"
+          title="Where to find Vivo ABD next"
           sub="Launch nights, retail pop-ups, and sale windows — filter by what you're after."
         />
 

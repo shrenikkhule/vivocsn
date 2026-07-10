@@ -8,7 +8,7 @@ function Footer() {
           <div className="flex items-center gap-2.5 mb-4">
             <Aperture size={22} spin />
             <span className="font-display font-semibold tracking-[0.15em] text-lg">
-              VIVO
+              VIVO ABD
             </span>
           </div>
           <p className="text-sm text-inkmuted max-w-xs">
@@ -53,7 +53,7 @@ function Footer() {
         </div>
       </div>
       <p className="text-center text-xs text-inkmuted/60 mt-14 font-mono">
-        © 2026 Vivo Concept Experience — design demo
+        © 2026 Vivo ABD Concept Experience — design demo
       </p>
     </footer>
   );

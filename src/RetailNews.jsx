@@ -46,7 +46,7 @@ function RetailNews() {
     {
       tag: "Store",
       color: "cyanv",
-      title: "Vivo Studio counters open inside 40 more malls",
+      title: "Vivo ABD Studio counters open inside 40 more malls",
       date: "Aug 02",
       blurb:
         "Try the full lens kit lineup before you buy, no appointment needed.",
@@ -86,7 +86,7 @@ function RetailNews() {
         <SectionHead
           eyebrow="Retail Desk"
           title="Retail news, as it lands"
-          sub="Store openings, restocks, and limited offers from the Vivo retail network — updated as it happens."
+          sub="Store openings, restocks, and limited offers from the Vivo ABD retail network — updated as it happens."
         />
       </div>
 

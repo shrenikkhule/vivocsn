@@ -17,7 +17,7 @@ function Nav() {
         >
           <Aperture size={22} />
           <span className="font-display font-semibold tracking-[0.15em] text-lg">
-            VIVO
+            VIVO ABD
           </span>
         </div>
         <div className="hidden md:flex items-center gap-9 text-sm text-inkmuted font-medium">
